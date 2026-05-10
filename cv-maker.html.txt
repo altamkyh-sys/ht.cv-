@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>صانع السيرة الذاتية</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css?family=Cairo:wght@400;700&display=swap');
+    body { font-family: 'Cairo', Arial, sans-serif; margin: 0 auto; background: #fff; color: #222; max-width: 950px; direction: rtl;}
+    header { text-align: center; padding: 18px 7px 0 7px; }
+    form { background: #fafaf8; border: 1px solid #eee; border-radius: 14px; padding: 18px; margin:30px 0 35px 0;}
+    label {display: block; margin: 10px 0 3px;}
+    input, textarea {width: 100%; padding: 7px; font-size:1em; border:1px solid #ddd; border-radius:4px;}
+    textarea {min-height: 38px;}
+    .dual {display: flex; gap: 18px;}
+    .dual > div {flex: 1}
+    button { padding: 8px 16px;  border-radius: 6px; border:0; font-size:1.1em; background:#333; color:#fff; cursor:pointer; margin:11px 0;}
+    .resume { box-shadow:0 2px 12px #eee; background:#fff; border-radius: 18px; padding:32px; }
+    .header-resume { text-align: center; margin-bottom: 18px; }
+    .header-resume h1 { font-size: 2.6rem; margin: 0; }
+    .header-resume h2 { font-size: 1.3rem; color: #666; font-weight: normal; }
+    .contact { text-align: center; margin-bottom: 18px; font-size: 1.07rem; }
+    .section { margin: 29px 0 13px 0;}
+    .section h3 { border-bottom: 1.2px solid #333; display: inline-block; padding-bottom:2px; margin-bottom: 11px; font-size: 1.08em;}
+    .flex { display: flex; gap: 37px;}
+    ul { margin:6px 0 8px 0;}
+    li{ margin-bottom: 2px;}
+    .date { color: #777; width: 90px; display: inline-block;}
+    .award, .degree { margin-bottom:4px; }
+    hr{border:none; border-top:1px dashed #ddd;}
+    @media (max-width:700px) {
+      .flex{flex-direction:column;}
+      .dual{flex-direction:column;}
+      .resume{padding:10px;}
+    }
+    @media print {
+      body { max-width: none;}
+      form, header, button { display: none !important; }
+      .resume { box-shadow: none; page-break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>صانع السيرة الذاتية</h1>
+    <p>املأ بياناتك وشاهد سيرتك الذاتية احترافية مباشرة! تستطيع طباعتها كـPDF من المتصفح بسهولة.</p>
+  </header>
+  <form id="cvForm" oninput="updateResume()">
+    <div class="dual">
+      <div>
+        <label>الاسم:</label>
+        <input type="text" id="fullName" value="سارة خالد">
+      </div>
+      <div>
+        <label>المسمى الوظيفي:</label>
+        <input type="text" id="jobTitle" value="مصممة جرافيك">
+      </div>
+    </div>
+    <label>العنوان:</label>
+    <input type="text" id="address" value="Anywhere St.، Any City 123">
+    <div class="dual">
+      <div>
+        <label>البريد الإلكتروني:</label>
+        <input type="email" id="email" value="hello@reallygreatsite.com">
+      </div>
+      <div>
+        <label>الجوال:</label>
+        <input type="text" id="phone" value="123-456-7890+">
+      </div>
+    </div>
+    <label>نبذة عنك:</label>
+    <textarea id="bio">مصممة جرافيك محترفة متخصصة في فنون التخطيط الإبداعي وتصميم الجرافيك...
+بفضل مهاراتي الفنية والإبداعية، أقوم بتحويل الأفكار والمفاهيم إلى قطع فنية رائعة. أعمل يشمل تصميم الشعارات، والمواد المطبوعة، والرسوم المتحركة، وكذلك تجميع الصور والمواد المرئية لإنشاء تصاميم استثنائية.</textarea>
+    <div id="jobsSection">
+      <label>الخبرات المهنية:</label>
+      <div class="job-entry">
+        <div class="dual">
+          <div>
+            <input type="text" class="job-place" placeholder="مكان العمل / الشركة" value="استوديو الدعاية والإعلان">
+          </div>
+          <div>
+            <input type="text" class="job-title" placeholder="المسمى الوظيفي" value="مصمم جرافيك خبير">
+          </div>
+        </div>
+        <div class="dual">
+          <div>
+            <input type="text" class="job-from" placeholder="من (سنة)" value="2040">
+          </div>
+          <div>
+            <input type="text" class="job-to" placeholder="إلى (سنة أو الآن)" value="الآن">
+          </div>
+        </div>
+        <textarea class="job-tasks" placeholder="المهام (كل مهمة بسطر) ">تنظيم الملفات وتصميم المنشورات المختلفة.
+أشرفت مهنيًا ...</textarea>
+        <hr>
+      </div>
+    </div>
+    <button type="button" onclick="addJob()">إضافة خبرة أخرى</button>
+    <br>
+    <div id="eduSection">
+      <label>التعليم:</label>
+      <div class="edu-entry">
+        <div class="dual">
+          <div>
+            <input type="text" class="edu-degree" placeholder="الدرجة العلمية" value="دبلومة في فنون الوسائط المتعددة">
+          </div>
+          <div>
+            <input type="text" class="edu-year" placeholder="السنوات (مثلاً: 2035 - 2038)" value="2035 - 2038">
+          </div>
+        </div>
+        <input type="text" class="edu-place" placeholder="المعهد/الجامعة" value="جامعة الفنون | كلية الفنون الجميلة والعمارة">
+        <hr>
+      </div>
+    </div>
+    <button type="button" onclick="addEdu()">إضافة مؤهل آخر</button>
+    <br>
+    <div class="dual">
+      <div>
+        <label>المهارات (كل واحدة بسطر):</label>
+        <textarea id="skills">تصميم الجرافيك
+الرسم
+التصوير الفوتوغرافي
+الرسوم المتحركة
+تصوير مقاطع الفيديو
+التخطيط</textarea>
+      </div>
+      <div>
+        <label>اللغات (كل لغة بسطر):</label>
+        <textarea id="langs">اللغة العربية (اللغة الأم)
+اللغة الإنجليزية (مستوى جيد جداً)</textarea>
+      </div>
+    </div>
+    <label>الجوائز (كل جائزة بسطر):</label>
+    <textarea id="awards">جائزة الفنون الجميلة الكبرى | يناير - 2029
+جائزة أفضل مصمم جرافيك في العام | سبتمبر - 2029
+جائزة الإبداع الفني للمصممين | ديسمبر - 2033</textarea>
+  </form>
+  <section id="resumePreview" class="resume"></section>
+  <div style="text-align:center; margin:30px;">
+    <button onclick="window.print()">طباعة السيرة الذاتية (PDF)</button>
+  </div>
+  <script>
+    function updateResume() {
+      const name = document.getElementById('fullName').value || '';
+      const jobTitle = document.getElementById('jobTitle').value || '';
+      const address = document.getElementById('address').value || '';
+      const email = document.getElementById('email').value || '';
+      const phone = document.getElementById('phone').value || '';
+      const bio = document.getElementById('bio').value || '';
+      const jobs = [];
+      document.querySelectorAll('.job-entry').forEach(jobEl => {
+        const place = jobEl.querySelector('.job-place').value;
+        const title = jobEl.querySelector('.job-title').value;
+        const from = jobEl.querySelector('.job-from').value;
+        const to = jobEl.querySelector('.job-to').value;
+        const tasks = jobEl.querySelector('.job-tasks').value.split('\n').filter(Boolean);
+        jobs.push({place, title, from, to, tasks});
+      });
+      const edu = [];
+      document.querySelectorAll('.edu-entry').forEach(eduEl => {
+        const degree = eduEl.querySelector('.edu-degree').value;
+        const year = eduEl.querySelector('.edu-year').value;
+        const place = eduEl.querySelector('.edu-place').value;
+        edu.push({degree, year, place});
+      });
+      const skills = document.getElementById('skills').value.split('\n').filter(Boolean);
+      const langs = document.getElementById('langs').value.split('\n').filter(Boolean);
+      const awards = document.getElementById('awards').value.split('\n').filter(Boolean);
+      let html = `
+        <div class="header-resume">
+          <h1>${name}</h1>
+          <h2>${jobTitle}</h2>
+        </div>
+        <div class="contact">
+          ${address}<br>
+          ${email} | ${phone}
+        </div>
+        <div class="section">
+          <h3>نبذة عني</h3>
+          <div>${bio.replace(/\n/g,'<br>')}</div>
+        </div>
+        <div class="section">
+          <h3>الخبرات المهنية</h3>`;
+      jobs.forEach(job => {
+        html += `<div class="job">
+          <span class="date">${job.from} - ${job.to}</span>
+          ${job.place} | ${job.title}
+          ${job.tasks.length ? `<ul>${job.tasks.map(t=>`<li>${t}</li>`).join('')}</ul>` : ''}
+        </div>`;
+      });
+      html += `</div>
+        <div class="section">
+          <h3>التعليم</h3>`;
+      edu.forEach(ed => {
+        html += `<div class="degree"><span class="date">${ed.year}</span>
+        ${ed.degree} | ${ed.place}</div>`;
+      });
+      html += `</div>
+      <div class="section flex">
+        <div class="skills-list">
+          <h3>المهارات</h3>
+          <ul>${skills.map(s=>`<li>${s}</li>`).join('')}</ul>
+        </div>
+        <div class="lang-list">
+          <h3>اللغات</h3>
+          <ul>${langs.map(l=>`<li>${l}</li>`).join('')}</ul>
+        </div>
+      </div>
+      <div class="section">
+        <h3>الجوائز</h3>`;
+      awards.forEach(a => {html += `<div class="award">${a}</div>`;});
+      html += `</div>`;
+      document.getElementById('resumePreview').innerHTML = html;
+    }
+    function addJob() {
+      const block = document.createElement('div');
+      block.className = 'job-entry';
+      block.innerHTML = `
+      <div class="dual">
+        <div><input type="text" class="job-place" placeholder="مكان العمل / الشركة"></div>
+        <div><input type="text" class="job-title" placeholder="المسمى الوظيفي"></div>
+      </div>
+      <div class="dual">
+        <div><input type="text" class="job-from" placeholder="من (سنة)"></div>
+        <div><input type="text" class="job-to" placeholder="إلى (سنة أو الآن)"></div>
+      </div>
+      <textarea class="job-tasks" placeholder="المهام (كل مهمة بسطر)"></textarea>
+      <hr>`;
+      document.getElementById('jobsSection').appendChild(block);
+      updateResume();
+    }
+    function addEdu() {
+      const block = document.createElement('div');
+      block.className = 'edu-entry';
+      block.innerHTML = `
+        <div class="dual">
+          <div><input type="text" class="edu-degree" placeholder="الدرجة العلمية"></div>
+          <div><input type="text" class="edu-year" placeholder="السنوات (مثلاً: 2035 - 2038)"></div>
+        </div>
+        <input type="text" class="edu-place" placeholder="المعهد/الجامعة">
+        <hr>`;
+      document.getElementById('eduSection').appendChild(block);
+      updateResume();
+    }
+    updateResume();
+  </script>
+</body>
+</html>
